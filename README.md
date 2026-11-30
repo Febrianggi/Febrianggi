@@ -1,6 +1,6 @@
-# Febrianggi Caesar Immanuel
+**Hey, I'm Febrianggi Caesar Immanuel!**
 
-Statistics student at Universitas Padjadjaran (class of 2024). Most of my work is in data analysis: preparing data, choosing statistical methods, and turning results into dashboards or reports people can read and explore.
+I'm a statistics student at Padjadjaran University (class of 2024). Most of my work is in data analysis: preparing data, choosing statistical methods, and turning results into dashboards or reports people can read and explore.
 
 I work mainly with R, Python, SQL, and Excel, along with PHP, HTML, CSS, and JavaScript for interactive dashboards and web apps. 1st Place Most Outstanding Student (Mapres) in Statistics Class of 2024, and 1st Place & Best Presentation at RASIO 10.0 with team Astral Express.
 
