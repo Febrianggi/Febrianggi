@@ -1,4 +1,4 @@
-**Hey, I'm Febrianggi Caesar Immanuel!**
+### **Hey, I'm Febrianggi Caesar Immanuel!**
 
 I'm a statistics student at Padjadjaran University (class of 2024). Most of my work is in data analysis: preparing data, choosing statistical methods, and turning results into dashboards or reports people can read and explore.
 
