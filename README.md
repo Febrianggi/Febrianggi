@@ -8,6 +8,7 @@ I work mainly with R, Python, SQL, SPSS, and Excel, along with PHP, HTML, CSS, a
 
 ### Building
 
+- [**ASEAN Financial Resilience**](https://github.com/Febrianggi/financial-resilience) - Partial proportional odds model in R on Global Findex 2021 microdata for 5,359 adults in six ASEAN countries, explaining who can raise emergency funds within 30 days, with a probability simulator in an interactive bilingual dashboard ([live](https://febrianggi.github.io/financial-resilience/)).
 - [**Indonesia Flood Vulnerability 2025**](https://github.com/Febrianggi/ind-flood-vuln) - Multivariate PCA, K-Means, and Ward.D2 clustering in R across Indonesia's 38 provinces with bootstrap stability checks, static maps, and an interactive bilingual dashboard ([live](https://febrianggi.github.io/ind-flood-vuln/)).
 - [**Biomass Paradox**](https://github.com/Febrianggi/biomass-paradox) - Multivariate clustering in R and interactive world map exploring why traditional biomass counts as renewable energy across 189 countries using UN SDG and World Bank data ([live](https://febrianggi.github.io/biomass-paradox/)).
 - [**Currency Wars**](https://github.com/Febrianggi/currency-wars) - Live x̄ control chart dashboard tracking global and ASEAN currencies against the IMF SDR, with hourly automated updates and browser-side Python via Pyodide ([live](https://febrianggi.github.io/currency-wars/)).
