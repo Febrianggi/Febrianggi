@@ -6,6 +6,13 @@ I work mainly with R, Python, SQL, SPSS, and Excel, along with PHP, HTML, CSS, a
 
 [![Portfolio](https://img.shields.io/badge/Portfolio-febrianggi.github.io-0E7C86?style=flat&logo=githubpages&logoColor=white)](https://febrianggi.github.io) [![LinkedIn](https://img.shields.io/badge/LinkedIn-febrianggi-0A66C2?style=flat&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxwYXRoIGQ9Ik0xOSAzYTIgMiAwIDAgMSAyIDJ2MTRhMiAyIDAgMCAxLTIgMkg1YTIgMiAwIDAgMS0yLTJWNWEyIDIgMCAwIDEgMi0yaDE0bS0uNSAxNS41di01LjNhMy4yNiAzLjI2IDAgMCAwLTMuMjYtMy4yNmMtLjg1IDAtMS44NC41Mi0yLjI4IDEuM3YtMS4xMWgtMi43OXY4LjM3aDIuNzl2LTQuOTNjMC0uNzcuNjItMS40IDEuMzktMS40YTEuNCAxLjQgMCAwIDEgMS40IDEuNHY0LjkzaDIuNzVNNi44OCA4LjU2YTEuNjggMS42OCAwIDAgMCAxLjY4LTEuNjhjMC0uOTMtLjc1LTEuNjktMS42OC0xLjY5YTEuNjkgMS42OSAwIDAgMC0xLjY5IDEuNjljMCAuOTMuNzYgMS42OCAxLjY5IDEuNjhtMS4zOSA5Ljk0di04LjM3SDUuNXY4LjM3aDIuNzd6Ii8%2BPC9zdmc%2B)](https://www.linkedin.com/in/febrianggi/) [![Email](https://img.shields.io/badge/Email-febrianggicaesarimmanuel@gmail.com-EA4335?style=flat&logo=gmail&logoColor=white)](mailto:febrianggicaesarimmanuel@gmail.com) [![Instagram](https://img.shields.io/badge/Instagram-@febri.immanuel__-E4405F?style=flat&logo=instagram&logoColor=white)](https://www.instagram.com/febri.immanuel_/)
 
+<picture>
+  <source media="(max-width: 640px) and (prefers-reduced-motion: reduce)" srcset="assets/contribution-sky-mobile.svg#still">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/contribution-sky.svg#still">
+  <source media="(max-width: 640px)" srcset="assets/contribution-sky-mobile.svg">
+  <img src="assets/contribution-sky.svg" width="100%" alt="GitHub contributions in the last year, including private activity. Each cloud marks a day. Thicker, whiter clouds mean more contributions.">
+</picture>
+
 ### Building
 
 - [**Portfolio Website**](https://github.com/Febrianggi/Febrianggi.github.io) - Plain HTML, CSS, and JavaScript personal portfolio showcasing data analysis projects, statistical research, publications, and certificates with no framework or build step ([live](https://febrianggi.github.io/)).

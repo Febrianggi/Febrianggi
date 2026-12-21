@@ -1,0 +1,46 @@
+name: Update contribution sky
+
+on:
+  schedule:
+    # 07:17 WIB, with a second opportunity at 10:17 if the first run was missed.
+    - cron: "17 0,3 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - scripts/contribution_sky.py
+      - .github/workflows/contribution-sky.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: contribution-sky
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Draw the contribution calendar
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          OWNER: ${{ github.repository_owner }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = schedule ] &&
+             grep -Fq "<title>$(date -u +%F)</title>" assets/contribution-sky.svg; then
+            echo "Today's calendar is already published."
+            exit 0
+          fi
+          python3 scripts/contribution_sky.py
+      - name: Save updated calendars
+        env:
+          GIT_AUTHOR_NAME: ${{ github.repository_owner }}
+          GIT_AUTHOR_EMAIL: ${{ github.repository_owner_id }}+${{ github.repository_owner }}@users.noreply.github.com
+        run: |
+          git add assets/contribution-sky.svg assets/contribution-sky-mobile.svg
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh contribution sky"
+          git push
