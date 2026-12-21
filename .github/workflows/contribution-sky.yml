@@ -19,9 +19,13 @@ concurrency:
 
 jobs:
   refresh:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          # A queued run may have been dispatched before the last refresh landed.
+          ref: main
       - name: Draw the contribution calendar
         env:
           GITHUB_TOKEN: ${{ github.token }}
@@ -32,11 +36,8 @@ jobs:
             echo "Today's calendar is already published."
             exit 0
           fi
-          python3 scripts/contribution_sky.py --include-commit
+          python3 scripts/contribution_sky.py
       - name: Save updated calendars
-        env:
-          GIT_AUTHOR_NAME: ${{ github.repository_owner }}
-          GIT_AUTHOR_EMAIL: ${{ github.repository_owner_id }}+${{ github.repository_owner }}@users.noreply.github.com
         run: |
           git add README.md assets/contribution-sky.svg assets/contribution-sky-mobile.svg
           if git diff --cached --quiet; then exit 0; fi

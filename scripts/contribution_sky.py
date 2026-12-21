@@ -1,6 +1,5 @@
 """Render the profile's rolling contribution calendar as self-contained SVGs."""
 
-import argparse
 import calendar
 import hashlib
 import json
@@ -244,38 +243,19 @@ def version_links(files):
     readme.write_text(text, encoding="utf-8")
 
 
-def update(include_commit):
+def update():
     days, counts = contributions()
+    if max(days) != datetime.now(timezone.utc).date():
+        raise ValueError("GitHub has not returned today's calendar yet")
     total = sum(counts.values())
+    print(f"Public profile: {total} contributions from {min(days)} to {max(days)}.")
     assets = Path("assets")
     assets.mkdir(exist_ok=True)
     files = [assets / "contribution-sky.svg", assets / "contribution-sky-mobile.svg"]
-    if include_commit:
-        today = datetime.now(timezone.utc).date()
-        if max(days) != today:
-            raise ValueError("GitHub has not returned today's calendar yet")
-        # Compare before projecting. An unchanged calendar needs no commit.
-        if all(path.exists() and path.read_text(encoding="utf-8") == render(days, total, mobile)
-               for mobile, path in enumerate(files)):
-            print("Calendar already up to date.")
-            return
-        # Start from GitHub on every run, never from a previously projected total.
-        # Use GitHub's level for a matching count when available. The next
-        # snapshot reconciles any change in the thresholds themselves.
-        levels = {counts[day]: level for day, level in days.items()}
-        days[today] = levels.get(counts[today] + 1, max(1, days[today]))
-        print(f"Public profile returned {total}. Including the pending refresh commit gives {total + 1}.")
-        total += 1
     for mobile, path in enumerate(files):
         path.write_text(render(days, total, mobile), encoding="utf-8")
-    return files
+    version_links(files)
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--include-commit", action="store_true",
-                        help="Include the upcoming author contribution when publishing changed calendars.")
-    options = parser.parse_args()
-    changed = update(options.include_commit)
-    if options.include_commit and changed:
-        version_links(changed)
+    update()
