@@ -2,29 +2,75 @@
 
 import argparse
 import calendar
+import hashlib
 import json
 import os
+import re
 from datetime import date, datetime, timedelta, timezone
+from html.parser import HTMLParser
 from pathlib import Path
 from urllib.request import Request, urlopen
 
-LEVELS = ["NONE", "FIRST_QUARTILE", "SECOND_QUARTILE", "THIRD_QUARTILE", "FOURTH_QUARTILE"]
 COLORS = ["#699ac0", "#8795a9", "#adbccc", "#d8e5f0", "#ffffff"]
 STEP = 20
 DAY = timedelta(days=1)
 
 
+class ProfileCalendar(HTMLParser):
+    """Read the same dated cells, tooltips and headline that visitors see."""
+
+    def __init__(self):
+        super().__init__()
+        self.cells = {}
+        self.counts = {}
+        self.total = None
+        self.target = None
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == "td" and "data-date" in attrs:
+            self.cells[attrs["id"]] = date.fromisoformat(attrs["data-date"]), int(attrs["data-level"])
+        elif tag == "tool-tip" and attrs.get("for", "").startswith("contribution-day-"):
+            self.target = attrs.get("for")
+        elif attrs.get("id") == "js-contribution-activity-description":
+            self.target = "headline"
+
+    def handle_endtag(self, tag):
+        if tag in ("tool-tip", "h2"):
+            self.target = None
+
+    def handle_data(self, text):
+        if not self.target:
+            return
+        match = re.match(r"\s*(No|[\d,]+)\s+contributions?\b", text)
+        if match:
+            number = match[1].replace(",", "")
+            count = 0 if number == "No" else int(number)
+            if self.target == "headline":
+                self.total = count
+            else:
+                self.counts[self.target] = count
+
+    def calendar(self):
+        days = {day: level for day, level in self.cells.values()}
+        if (not 365 <= len(days) <= 367 or len(days) != (max(days) - min(days)).days + 1
+                or len(days) != len(self.cells) or self.cells.keys() != self.counts.keys()
+                or any(level not in range(5) for level in days.values())):
+            raise ValueError("Incomplete contribution calendar")
+        counts = {day: self.counts[key] for key, (day, _) in self.cells.items()}
+        if sum(counts.values()) != self.total:
+            raise ValueError("Daily counts disagree with the profile total")
+        return days, counts
+
+
 def contributions():
-    # With no fixed dates GitHub rolls both ends of the profile window each day.
+    # Check private activity visibility separately. GraphQL and the profile can
+    # report different totals for the same dates.
     query = """
     query($owner: String!) {
       user(login: $owner) {
         contributionsCollection {
           hasAnyRestrictedContributions
-          contributionCalendar {
-            totalContributions
-            weeks { contributionDays { date contributionCount contributionLevel } }
-          }
         }
       }
     }"""
@@ -41,19 +87,13 @@ def contributions():
     # Keep the last complete image if GitHub only returns public activity.
     if not collection["hasAnyRestrictedContributions"]:
         raise ValueError("No private activity visible. Check Profile > Contribution settings > Private contributions.")
-    data = collection["contributionCalendar"]
-    days = {}
-    counts = {}
-    for week in data["weeks"]:
-        for item in week["contributionDays"]:
-            day = date.fromisoformat(item["date"])
-            days[day] = LEVELS.index(item["contributionLevel"])
-            counts[day] = item["contributionCount"]
-    if not 365 <= len(days) <= 367 or len(days) != (max(days) - min(days)).days + 1:
-        raise ValueError("Incomplete contribution calendar")
-    if sum(counts.values()) != data["totalContributions"]:
-        raise ValueError("Daily counts disagree with the calendar total")
-    return days, counts
+    profile = Request(f"https://github.com/users/{variables['owner']}/contributions",
+                      headers={"Accept-Language": "en", "Cache-Control": "no-cache"})
+    parser = ProfileCalendar()
+    with urlopen(profile, timeout=30) as response:
+        parser.feed(response.read().decode("utf-8"))
+    parser.close()
+    return parser.calendar()
 
 
 def sunday(day):
@@ -189,6 +229,21 @@ text {{ font: 16px "Segoe UI", Helvetica, Arial, sans-serif; fill: #e0f3ff }}
 """
 
 
+def version_links(files):
+    # GitHub drops query strings when redirecting relative raw links.
+    base = f"https://raw.githubusercontent.com/{os.environ['GITHUB_REPOSITORY']}/main/"
+    readme = Path("README.md")
+    text = readme.read_text(encoding="utf-8")
+    for path in files:
+        asset = path.as_posix()
+        digest = hashlib.sha256(path.read_bytes()).hexdigest()[:12]
+        pattern = r'(?<=")(?:' + re.escape(base) + ')?' + re.escape(asset) + r'(?:\?v=[a-f0-9]+)?(?=#still"|")'
+        text, replaced = re.subn(pattern, f"{base}{asset}?v={digest}", text)
+        if replaced != 2:
+            raise ValueError(f"Expected two README references to {asset}")
+    readme.write_text(text, encoding="utf-8")
+
+
 def update(include_commit):
     days, counts = contributions()
     total = sum(counts.values())
@@ -209,14 +264,18 @@ def update(include_commit):
         # snapshot reconciles any change in the thresholds themselves.
         levels = {counts[day]: level for day, level in days.items()}
         days[today] = levels.get(counts[today] + 1, max(1, days[today]))
-        print(f"GitHub returned {total}. Including the pending refresh commit gives {total + 1}.")
+        print(f"Public profile returned {total}. Including the pending refresh commit gives {total + 1}.")
         total += 1
     for mobile, path in enumerate(files):
         path.write_text(render(days, total, mobile), encoding="utf-8")
+    return files
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--include-commit", action="store_true",
                         help="Include the upcoming author contribution when publishing changed calendars.")
-    update(parser.parse_args().include_commit)
+    options = parser.parse_args()
+    changed = update(options.include_commit)
+    if options.include_commit and changed:
+        version_links(changed)
