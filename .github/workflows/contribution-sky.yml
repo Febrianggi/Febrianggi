@@ -32,7 +32,7 @@ jobs:
             echo "Today's calendar is already published."
             exit 0
           fi
-          python3 scripts/contribution_sky.py
+          python3 scripts/contribution_sky.py --include-commit
       - name: Save updated calendars
         env:
           GIT_AUTHOR_NAME: ${{ github.repository_owner }}

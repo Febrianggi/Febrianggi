@@ -1,9 +1,10 @@
 """Render the profile's rolling contribution calendar as self-contained SVGs."""
 
+import argparse
 import calendar
 import json
 import os
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from urllib.request import Request, urlopen
 
@@ -22,7 +23,7 @@ def contributions():
           hasAnyRestrictedContributions
           contributionCalendar {
             totalContributions
-            weeks { contributionDays { date contributionLevel } }
+            weeks { contributionDays { date contributionCount contributionLevel } }
           }
         }
       }
@@ -42,12 +43,17 @@ def contributions():
         raise ValueError("No private activity visible. Check Profile > Contribution settings > Private contributions.")
     data = collection["contributionCalendar"]
     days = {}
+    counts = {}
     for week in data["weeks"]:
         for item in week["contributionDays"]:
-            days[date.fromisoformat(item["date"])] = LEVELS.index(item["contributionLevel"])
+            day = date.fromisoformat(item["date"])
+            days[day] = LEVELS.index(item["contributionLevel"])
+            counts[day] = item["contributionCount"]
     if not 365 <= len(days) <= 367 or len(days) != (max(days) - min(days)).days + 1:
         raise ValueError("Incomplete contribution calendar")
-    return days, data["totalContributions"]
+    if sum(counts.values()) != data["totalContributions"]:
+        raise ValueError("Daily counts disagree with the calendar total")
+    return days, counts
 
 
 def sunday(day):
@@ -183,10 +189,34 @@ text {{ font: 16px "Segoe UI", Helvetica, Arial, sans-serif; fill: #e0f3ff }}
 """
 
 
-if __name__ == "__main__":
-    days, total = contributions()
+def update(include_commit):
+    days, counts = contributions()
+    total = sum(counts.values())
     assets = Path("assets")
     assets.mkdir(exist_ok=True)
-    for suffix in ("", "-mobile"):
-        image = render(days, total, bool(suffix))
-        (assets / f"contribution-sky{suffix}.svg").write_text(image, encoding="utf-8")
+    files = [assets / "contribution-sky.svg", assets / "contribution-sky-mobile.svg"]
+    if include_commit:
+        today = datetime.now(timezone.utc).date()
+        if max(days) != today:
+            raise ValueError("GitHub has not returned today's calendar yet")
+        # Compare before projecting. An unchanged calendar needs no commit.
+        if all(path.exists() and path.read_text(encoding="utf-8") == render(days, total, mobile)
+               for mobile, path in enumerate(files)):
+            print("Calendar already up to date.")
+            return
+        # Start from GitHub on every run, never from a previously projected total.
+        # Use GitHub's level for a matching count when available. The next
+        # snapshot reconciles any change in the thresholds themselves.
+        levels = {counts[day]: level for day, level in days.items()}
+        days[today] = levels.get(counts[today] + 1, max(1, days[today]))
+        print(f"GitHub returned {total}. Including the pending refresh commit gives {total + 1}.")
+        total += 1
+    for mobile, path in enumerate(files):
+        path.write_text(render(days, total, mobile), encoding="utf-8")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--include-commit", action="store_true",
+                        help="Include the upcoming author contribution when publishing changed calendars.")
+    update(parser.parse_args().include_commit)
