@@ -2,8 +2,9 @@ name: Update contribution sky
 
 on:
   schedule:
-    # 07:17 WIB, with a second opportunity at 10:17 if the first run was missed.
-    - cron: "17 0,3 * * *"
+    # GitHub often delays or skips scheduled runs, so try every 15 minutes.
+    # A run commits only when the public count or calendar changed.
+    - cron: "7,22,37,52 * * * *"
   workflow_dispatch:
   push:
     branches: [main]
@@ -30,13 +31,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
           OWNER: ${{ github.repository_owner }}
-        run: |
-          if [ "$GITHUB_EVENT_NAME" = schedule ] &&
-             grep -Fq "<title>$(date -u +%F)</title>" assets/contribution-sky.svg; then
-            echo "Today's calendar is already published."
-            exit 0
-          fi
-          python3 scripts/contribution_sky.py
+        run: python3 scripts/contribution_sky.py
       - name: Save updated calendars
         run: |
           git add README.md assets/contribution-sky.svg assets/contribution-sky-mobile.svg
