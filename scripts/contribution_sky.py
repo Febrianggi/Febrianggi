@@ -52,7 +52,9 @@ class ProfileCalendar(HTMLParser):
 
     def calendar(self):
         days = {day: level for day, level in self.cells.values()}
-        if (not 365 <= len(days) <= 367 or len(days) != (max(days) - min(days)).days + 1
+        # The graph starts on the Sunday of the week one year ago, so its length
+        # grows by a day until Saturday: up to 367 days in a leap year plus 6.
+        if (not 365 <= len(days) <= 373 or len(days) != (max(days) - min(days)).days + 1
                 or len(days) != len(self.cells) or self.cells.keys() != self.counts.keys()
                 or any(level not in range(5) for level in days.values())):
             raise ValueError("Incomplete contribution calendar")
