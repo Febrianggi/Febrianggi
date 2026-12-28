@@ -26,7 +26,7 @@ I work mainly with R, Python, SQL, SPSS, and Excel, along with PHP, HTML, CSS, a
 - [**ASEAN Financial Resilience**](https://github.com/Febrianggi/financial-resilience) - Partial proportional odds model in R on Global Findex 2021 microdata for 5,359 adults in six ASEAN countries, explaining who can raise emergency funds within 30 days, with a probability simulator in an interactive bilingual dashboard ([live](https://febrianggi.github.io/financial-resilience/)).
 - [**Global Well-Being**](https://github.com/Febrianggi/global-well-being) - Multivariate PCA and K-Means clustering in R grouping 145 countries from the World Happiness Report 2025, with KMO, Bartlett, and outlier checks ([live](https://febrianggi.github.io/global-well-being/)).
 - [**GFF Farma**](https://github.com/Febrianggi/php-mysql-pharmacy-database) - PHP and MySQL pharmacy database web app with a 3NF schema, stock-validated purchase transactions, and admin/customer roles ([demo](https://febrianggi.github.io/php-mysql-pharmacy-database/)).
-- [**ID Card Reader**](https://github.com/Febrianggi/kyc-ktp) - Local KYC app in Python that finds an Indonesian ID card in a photo with a DeepLabV3 segmentation model, straightens it, works out which side is up, and reads 14 editable fields with EasyOCR; photos stay on the computer, and it is tested on a fictional card only.
+- [**ID Card Reader**](https://github.com/Febrianggi/kyc-ktp) - KYC app that finds an Indonesian ID card in a photo with a DeepLabV3 segmentation model, straightens it, works out which side is up, and reads 14 editable fields with EasyOCR; it runs in the browser, photos are not uploaded, and it is tested on a fictional card only ([live](https://febrianggi.github.io/kyc-ktp/)).
 
 ### Contributing to
 
