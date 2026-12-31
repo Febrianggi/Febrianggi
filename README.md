@@ -38,8 +38,20 @@ I work mainly with R, Python, SQL, SPSS, and Excel, along with PHP, HTML, CSS, a
 - [**SSA Jakarta Air Temperature**](https://github.com/gregopradana-ship-it/SSAUdaraJakarta) - Singular Spectrum Analysis forecasting dashboard for Jakarta monthly air temperature; contributed the stage-by-stage dashboard redesign, light/dark themes, and bilingual ID/EN support ([live](https://gregopradana-ship-it.github.io/SSAUdaraJakarta/)).
 - [**AI Image Detector**](https://github.com/rayyanif/ai-image-detector) - Browser-based EfficientNetV2-B0 AI image detector; contributed bilingual ID/EN interface, documentation, and model diagnostic checks ([live](https://rayyanif.github.io/ai-image-detector/index.html)).
 
+### Latest pull requests
+
+Merged in December 2026, unless marked as in review.
+
+- **World Salary Map** - Country pages show whether pay kept up with prices ([#26](https://github.com/gregopradana-ship-it/World-Salary-Map/pull/26)), visitors can check where their own pay stands ([#27](https://github.com/gregopradana-ship-it/World-Salary-Map/pull/27)) and find similar jobs that pay more or have lower AI exposure ([#29](https://github.com/gregopradana-ship-it/World-Salary-Map/pull/29)), and two countries or jobs can be compared side by side ([#30](https://github.com/gregopradana-ship-it/World-Salary-Map/pull/30)). Every pull request is now tested in Chrome before review ([#33](https://github.com/gregopradana-ship-it/World-Salary-Map/pull/33)).
+- **World Currency Monitor** - Redesigned currency pages with control charts in English and Indonesian ([#7](https://github.com/Fadhlialfarizi/world-currency-monitor/pull/7)), a README in both languages ([#8](https://github.com/Fadhlialfarizi/world-currency-monitor/pull/8)), and corrected changes for rates quoted in another currency ([#9](https://github.com/Fadhlialfarizi/world-currency-monitor/pull/9)).
+- **Jakarta Asset ROI** - The calculator waits until typing stops, so entering a price runs one simulation instead of several, with the same results ([#10](https://github.com/Fadhlialfarizi/jakarta-property-roi/pull/10)).
+- **IDX Lens** - Redesigned dashboard with search, statistical signals, and two languages ([#8](https://github.com/bijanaditri-dotcom/idx-lens/pull/8)).
+- **REA** - Support for the index file of AI models split into several safetensors files ([#24169](https://github.com/morluto/rea/pull/24169)). In review: an update that brings the Indonesian README and website text in line with the current English version ([#24172](https://github.com/morluto/rea/pull/24172)).
+
 ### Publications
 
+- [**Global Well-Being Analysis with Dimension Reduction and Clustering**](https://statistics.unpad.ac.id/departemen/?journal=prosidingsns&page=article&op=1922) - Co-authored paper, in Indonesian, that groups countries in the World Happiness Report 2025 with PCA and K-Means, published in *Prosiding Seminar Nasional Statistika* (Vol. 14, pp. 391–412, 2026).
+- [**Analysis of the Rupiah's Performance Against Global Currencies Using an X Control Chart**](https://statistics.unpad.ac.id/departemen/?journal=biastatistics-special-issue&jpage=article&article_id=2197&lang=en) - Co-authored article, in Indonesian, that compares the rupiah with 155 currencies from April 2021 to April 2026, published in *BIAStatistics Special Issue* (Vol. 6 No. 2, pp. 63–70, 2026).
 - [**Calibration of Ensemble Forecasts for Extreme Rainfall Using Bayesian Model Averaging**](https://www.mdpi.com/2071-1050/18/12/6121) - Co-authored scoping review comparing Gaussian and Gamma BMA calibration, published in *Sustainability* (MDPI, Vol. 18 No. 12, 2026).
 - [**Statistical Quality Control**](https://play.google.com/store/books/details?id=x0sCEgAAQBAJ) - Co-authored introductory book on statistical quality control under the supervision of Prof. Yuyun Hidayat.
 
